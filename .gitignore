@@ -361,3 +361,10 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Include SDL3 Libraries
+
+!/SDL3/SDL3-3.4.18/lib/x64/ #parent
+!/SDL3/SDL3-3.4.18/lib/x64/** #contents
+!/SDL3/SDL3_image-3.4.18/lib/x64/ #parent
+!/SDL3/SDL3_image-3.4.18/lib/x64/** #contents
