@@ -1,0 +1,101 @@
+############################ Basic 2D Platformer RPG #############################
+
+### WHERE LEFT OFF:  create userInterface UI class (for dropDownBar and maybe checkbox?) -> kb input -> implement UserSetting.txt file -> learn mouse input  
+                    -> after all that is done: play button
+                   
+                                           
+
+### TODO: 
+ -Save game when player presses Quit button from main Menu
+ -Implement Usersettings file, which saves user resolution, framerate, etc.. (to initialize before gameloop if not found, and load if found)
+ -Add fade-in when mainMenu launches
+ -Typer newline and changescale
+
+### TO FIX: 
+-TYPER: find way to scale texture. or else would have to scale assets in aseprite and create different sizes in the DB (OOOOOF)
+-(not urgent)typer class should  have a destRect coord saved in its members. this way we can create a method called typer.newline which would make the destRect go down 6px (times current scale)
+ can even make the typer.type method take a symbol as a newline operator (maybe ~)
+    
+      
+          
+
+
+### Core systems
+
+-Main Menu: 
+Allows player to click "New save" if no saves detected on computer. 
+If saves are detected, print both "New Save" and "Load Save". 
+Player can only have 3 saves slots.
+Player will have the option to create a hardcore save.
+Player can click on "Options" button and adjust resolution and enable/disable fullscreen. (Must make configFile to save config data)
+
+-Player:
+Player can move left and right (use directional Arrows to move).
+Player can jump and is affected by gravity (SPACE to jump).
+Player uses the foothold system, which dictates where the play can stand.
+Player can grab onto a rope/ladder and press the UP and DOWN arrows to climb/descend.
+Program displays appropriate player sprite depending on direction.
+Player can perform a basic attack (CTRL to attack)
+
+-UI:
+Player level and EXP/HP/MP bars are shown at the top left of screen.
+Logs shown at the bottom right of screen (ex: "Player obtained a Snail Shell!") in low opacity.
+Player can access inventory (I), equipement (C), stats (S) panels.
+Player can view item details in inventory, equip weapons/armors/accessories and use consumables.
+player money is shown in inventory panel, coin spins (animated) next to amount
+
+-Mobs
+Monsters can attack player.
+Monsters drop can drop items (can drop multiple items ex: coin + loot piece)
+Monsters use the same foothold system as the player.
+
+-Other:
+Display weapon/armor piece when equipped on player.
+Player can speak to npc merchant, which will be accessible by entering a shop and bring the player to another map (inside the shop).
+If player die, game over screen asks player if they want to respawn (If hardcore, save is deleted instead)
+Make a wall that blocks the player (at edge of map)
+
+
+Goal of the game: Player needs to kill boss (on western fields) and show the "Medal of Accomplishment" to the merchant.
+
+
+### Notes
+
+-assetmanager passes texture to rendermanager, then the latter the rendering management. basically both systems have different sets of tools
+-Need a typer, basically has a sprite for all letters (A-Z/a-z) and numbers (0-9). Pass string as function argument, and let typer handle it. 
+ Could also implement color support (automatically flags a color on specific words like rarity, etc..)
+-handle event queue in each respective .cpp for example, handle event queue for main menu inside mainMenu.cpp 
+ Worth noting that EventManager can still have some commands/functions that are planned to be used in multiple places across the codebase, such as basic input reading (key hit, mouse click, etc..)
+  this way no need to clog the codebase with the same code everywhere just for handling inputs in each system.
+
+ -getEvent() needs to pollEvent(Event) and return the event
+
+
+ enemy ideas:
+ -Fallen knights, red eyes, in armor. (or maybe a boss/elite, big one)
+
+ weapon ideas:
+ -Zweihander [Rare] [Two-Handed]
+ -Tome of Malice [Epic]
+
+
+ ### Learning observations
+ -SDL_SetRenderLogicalPresentation() is very important when constructing renderer manager. It basically sets the virtual resolution the game will be running on 
+ -passing variables as reference to a constructor and then storing that reference into a class member does not actually create a reference. Need to make class member have ampersand, ex: MemberName& variable;
+ -difference between Uint64, Uint32 and unsigned int: the U in "uint64" stands for unsigned, which can only hold non-negative integers. The reason Uint64 is preferred when calculating deltatime/getting ticks
+  is because it can hold up to the value of 18,446,744,073,709,551,615. This number is immense and makes it virtually impossible for the variable to overflow (and therefore wrap back to 0 once it reaches it's 
+  limit). On the other hand, Uint32 can only hold up to 4,294,967,295. 
+ -Remember that you can use relative folder paths (relative meaning to the project program). Useful to store assets inside the project folder itself and making the program find them no matter the computer.
+ -How I built a typer: I started by transfering the input string (typed by whichever system needs to type something) into a C-String. Then, the strategy is to read each char, get the correct texture/asset,
+ print it onto a texture one-by-one until the texture is complete. Once the texture has all the characters from the C-String printed on it, we render the texture to the screen using a destination rectangle.
+ That destination rectangle is a class member because it needs it's coordinates to be modifiable (by a class method "setDestRect"). This method is mandatory since multiple systems will want to type in different
+ locations, meaning they will have to be able to tell typer class "hey I want to type there, I will call setDestRect and give you these x and y coordinates so you can type there". I also created custom macros
+ called "symbol operators" like # which changes the typer's current color. This allows for user-systems to change write specific words or bits of sentences in different colors as they wish. The way it works
+ is when the readChar method (which is the main method to read the input C-String) reads '#', it checks the following indices to read the desired color and stops reading once it catches a whitespace 
+ or symbol operator. It then changes the color by calling another method "setColor". Then it increments i by the length of the color word, so that it wont read the color letters at the next iteration.
+ Took 1 day of thinking and then 3 days of implementing.
+ -First experience with Batch. Had to use it to copy my .dll files into the .exe directory  
+ xcopy -> copy a file and send it to another folder.
+ *.dll means it will take all .dll files in the directory (works with any other file types: *.png, *.jpeg, etc..)
+ These are windows-specific commands though, because Batch is a scripting language made for WindowsOS. Should learn CMake on my next project.
+

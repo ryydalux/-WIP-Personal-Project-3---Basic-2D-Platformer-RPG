@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Basic 2D Platformer RPG/Basic 2D Platformer RPG.vcxproj" Id="cc18e821-58f3-4154-94ba-e286e1139370" />
+</Solution>

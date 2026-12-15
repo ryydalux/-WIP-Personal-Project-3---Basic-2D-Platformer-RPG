@@ -1,0 +1,61 @@
+#include "AssetManager.h"
+#include "ID_Assets.h"
+
+
+AssetManager::AssetManager(SDL_Renderer*& renderer) : renderer(renderer) //Constructor initializes renderer and creates hashmap
+{ 
+	std::cout << "\n[AssetManager] Renderer's address: " << this->renderer;
+
+	spriteDB = // <assetID/baseTexture>
+	{
+		{assetID::mainmenu_BG, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_landscape.png"), 640, 360}},
+		{assetID::mainmenu_Clouds, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_cloudBG.png"), 640, 360}},
+		{assetID::mainmenu_Sky, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_skyBG.png"), 640, 360}},
+		{assetID::mainmenu_PlayButton, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_playButton.png"), 73, 43}},
+		{assetID::mainmenu_PlayButtonS, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_playButtonS.png"), 73, 43}},
+		{assetID::mainmenu_OptionButton, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_optionButton.png"), 73, 43}},
+		{assetID::mainmenu_OptionButtonS, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_optionButtonS.png"), 73, 43}},
+		{assetID::mainmenu_QuitButton, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_quitButton.png"), 73, 43}},
+		{assetID::mainmenu_QuitButtonS, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_quitButtonS.png"), 73, 43}},
+		{assetID::mainmenu_optionsPanel, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_optionsPanel.png"), 244, 236}},
+
+	};
+
+	spriteSheetDB = //contains animation spritesheet, to be used by class Animation
+	{
+		{assetID::mainmenu_Cursor, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_Cursor.png"), 20, 126}},
+
+	};
+	
+
+}; 
+
+baseTexture AssetManager::getBaseTexture(assetID ID)
+{
+	baseTexture baseT = spriteDB[ID];
+	return baseT;
+}
+
+SDL_Texture* AssetManager::getTexture(assetID ID) 
+{ 
+	baseTexture baseT = spriteDB[ID];
+	return baseT.texture; 
+}
+
+SDL_Texture* AssetManager::getSpriteSheet(assetID ID)
+{
+	baseTexture baseT = spriteSheetDB[ID];
+	return baseT.texture;
+}
+
+int AssetManager::getTextureW(assetID ID)
+{
+	baseTexture baseT = spriteDB[ID];
+	return baseT.width;
+}
+
+int AssetManager::getTextureH(assetID ID)
+{
+	baseTexture baseT = spriteDB[ID];
+	return baseT.height;
+}
