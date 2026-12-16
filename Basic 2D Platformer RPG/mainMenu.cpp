@@ -1,8 +1,10 @@
 #include "mainMenu.h"
 
-Menu::Menu(RenderManager& render, AssetManager& asset, gameState& currentState, float& deltaTime, Typer& typer) : render(render), asset(asset), currentState(currentState), deltaTime(deltaTime), typer(typer)
+Menu::Menu(RenderManager& render, AssetManager& asset, WindowManager& window, gameState& currentState, float& deltaTime, Typer& typer) : render(render), asset(asset), window(window), currentState(currentState), 
+deltaTime(deltaTime), typer(typer)
 {
 	Cursor = { asset.getSpriteSheet(assetID::mainmenu_Cursor), animationType::looping, 6, 20, 21 };
+	optionsCursor = { asset.getSpriteSheet(assetID::mainmenu_optionsCursor), animationType::looping, 7, 11, 9 };
 }
 
 void Menu::updateMenu()
@@ -46,7 +48,6 @@ void Menu::updateMenu()
 					else if (cursorIndex == 1)
 						currentMenu = subMenu::Options;
 					else if (cursorIndex == 2)
-						//!!!!!!!!!!!!!!!!!!! SAVE GAME BEFORE QUITTING
 						currentState = gameState::quit;
 
 					break;
@@ -60,7 +61,7 @@ void Menu::updateMenu()
 
 	case subMenu::Options:
 
-
+		optionsCursor.update(deltaTime);
 
 		while (SDL_PollEvent(&event) == true)
 		{
@@ -74,7 +75,39 @@ void Menu::updateMenu()
 					currentMenu = subMenu::None;
 
 					break;
+
+				case SDLK_W:
+					optionsIndex--;
+					
+					if (optionsIndex < 0)
+						optionsIndex = 0;
+
+					break;
+
+				case SDLK_S:
+					optionsIndex++;
+
+					if (optionsIndex > 2)
+						optionsIndex = 2;
+
+					break;
+
+				case SDLK_RETURN:
+
+					if (optionsIndex == 0)
+					{
+						window.setFullscreen(fullscreenBox.changeState());
+						window.updateSettings();
+					}
+					else if (optionsIndex == 1)
+						;
+					else if (optionsIndex == 2)
+						currentMenu = subMenu::None;
+						
+
+					break;
 				}
+				
 
 			}
 			else if (event.type == SDL_EVENT_QUIT)
@@ -82,15 +115,8 @@ void Menu::updateMenu()
 
 
 		}
-
-		
-
 		break;
-
 	}
-
-
-	
 }
 
 void Menu::renderMenu()
@@ -99,16 +125,13 @@ void Menu::renderMenu()
 	render.renderScrollingBG(asset.getBaseTexture(assetID::mainmenu_Clouds), cloudXpos, cloudSpeed, deltaTime);
 	render.renderStaticBG(asset.getTexture(assetID::mainmenu_BG));
 
+	SDL_FRect buttonRect;
 	float buttonHeight;
-
-
+	SDL_FRect cursorRect; //used by all menu cursors
 
 	switch(currentMenu) 
 	{
 	case subMenu::None:
-
-		SDL_FRect buttonRect;
-		SDL_FRect cursorRect;
 
 		for (int i{ 0 }; i <= 2; i++)
 		{
@@ -148,18 +171,25 @@ void Menu::renderMenu()
 	case subMenu::Options:
 	
 		SDL_FRect panelRect = { 200, 29, asset.getTextureW(assetID::mainmenu_optionsPanel), asset.getTextureH(assetID::mainmenu_optionsPanel) };
-
 		render.renderTexture(asset.getTexture(assetID::mainmenu_optionsPanel), panelRect);
 
-		typer.setDestRect(240, 94);
-		typer.type("#blue Zweihander #purple Tome of Malice ");
+		if (optionsIndex == 0) //fullscreen
+			cursorRect = { 270, 97, 10, 8 };
+		else if (optionsIndex == 1) //resolution
+			cursorRect = { 270, 120, 10, 8 };
+		else if (optionsIndex == 2) //back
+			cursorRect = { 261, 220, 10, 8 };
 
-	
-	}
+		typer.setColor(typerColor::yellow);
+
+		fullscreenBox.draw();
+		fullscreenBox.drawName("Fullscreen");
+
+		typer.setDestRect(273, 221);
+		typer.type("Back");
+
+		render.renderAnimation(optionsCursor, cursorRect);
+
+		break;
+	} 
 }
-
-
-//72 134 192 Y coordinates for 3 buttons
-//72 -> 84 for Y coordinate of cursor. so 12 pixel difference in height
-
-//200 29 for option panel

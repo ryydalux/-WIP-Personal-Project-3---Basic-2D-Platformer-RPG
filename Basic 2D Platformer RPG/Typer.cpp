@@ -105,8 +105,6 @@ void Typer::type(std::string input)
 	
 	readOnly = false;
 
-	std::cout << "outputWidth: " << outputWidth << std::endl << "currentColor: " << static_cast<int>(currentColor);
-
 	SDL_Texture* outputTexture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA8888, SDL_TEXTUREACCESS_TARGET, outputWidth, 6); //default char sprite height is 6px. Width will be incremeted as we read charArray
 
 	//draw characters on texture + increment it's width
@@ -143,8 +141,6 @@ void Typer::type(std::string input)
 	SDL_SetTextureScaleMode(outputTexture, SDL_SCALEMODE_NEAREST);
 	SDL_RenderTexture(renderer, outputTexture, NULL, &destRect);
 	SDL_DestroyTexture(outputTexture);
-
-	setColor(typerColor::white); //reset typer color when done or else game loop will re-print everything in last-used color
 }
 
 SDL_Texture* Typer::getChar(TyperID ID) 
@@ -228,6 +224,31 @@ void Typer::applyColor(SDL_Texture* texture)
 
 
 }
+
+int Typer::getPixelWidth(std::string s)
+{
+	int pixelWidth{0};
+	std::vector<char> charArray;
+	int currentChar;
+	TyperID ID;
+	bool changeColor{ false };
+	bool readOnly{ true };
+
+	for (char check : s)
+		charArray.push_back(check);
+
+	for (int i{ 0 }; i < charArray.size(); i++)
+	{
+		currentChar = charArray[i];
+
+		readChar(ID, charArray, i, currentChar, readOnly, changeColor);
+		pixelWidth += getCharLength(ID);
+	}
+
+	return pixelWidth;
+}
+
+
 
 void Typer::readChar(TyperID& ID, std::vector<char>& charArray, int& i, char currentChar, bool& readOnly, bool& changeColor) // '#' = Change color, '@' = Adjust size, '~' = Newline
 {

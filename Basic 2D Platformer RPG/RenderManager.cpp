@@ -2,11 +2,7 @@
 
 RenderManager::RenderManager(SDL_Renderer*& renderer, WindowManager& window) : renderer(renderer), window(window)
 {
-	std::cout << "\n[RenderManager] Renderer's address: " << this->renderer;
-
 	SDL_SetRenderLogicalPresentation(this->renderer, 640, 360, SDL_LOGICAL_PRESENTATION_INTEGER_SCALE);
-	
-
 };
 
 void RenderManager::clearFrame()

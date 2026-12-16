@@ -1,13 +1,13 @@
 #include "AssetManager.h"
 #include "ID_Assets.h"
 
+AssetManager::AssetManager() {};
 
 AssetManager::AssetManager(SDL_Renderer*& renderer) : renderer(renderer) //Constructor initializes renderer and creates hashmap
 { 
-	std::cout << "\n[AssetManager] Renderer's address: " << this->renderer;
-
 	spriteDB = // <assetID/baseTexture>
 	{
+		//MAIN MENU
 		{assetID::mainmenu_BG, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_landscape.png"), 640, 360}},
 		{assetID::mainmenu_Clouds, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_cloudBG.png"), 640, 360}},
 		{assetID::mainmenu_Sky, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_skyBG.png"), 640, 360}},
@@ -19,12 +19,16 @@ AssetManager::AssetManager(SDL_Renderer*& renderer) : renderer(renderer) //Const
 		{assetID::mainmenu_QuitButtonS, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_quitButtonS.png"), 73, 43}},
 		{assetID::mainmenu_optionsPanel, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_optionsPanel.png"), 244, 236}},
 
+		//USER INTERFACE
+		{assetID::checkedBox,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_checkedBox.png"), 16, 16}},
+		{assetID::uncheckedBox,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_uncheckedBox.png"), 16, 16}},
+
 	};
 
 	spriteSheetDB = //contains animation spritesheet, to be used by class Animation
 	{
 		{assetID::mainmenu_Cursor, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_Cursor.png"), 20, 126}},
-
+		{assetID::mainmenu_optionsCursor,{IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_optionsCursor.png"), 11, 63}},
 	};
 	
 

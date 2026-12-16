@@ -7,6 +7,7 @@
 #include "RenderManager.h"
 #include "WindowManager.h"
 #include "Typer.h"
+#include "UserInterface.h"
 
 
 
@@ -21,21 +22,16 @@ int main()
 	Uint64 currentTick{ 0 };
 	float deltaTime{ 0 };
 
-	std::cout << "##### CONSTRUCTING MANAGERS"
-		<< "\n\n[Source] Window's original address: " << Window
-		<< "\n[Source] Renderer's original address: " << renderer
-		<< std::endl;
-
 	WindowManager window(Window);
 	RenderManager render(renderer, window);
-	AssetManager asset(renderer); //takes in the raw renderer (instead of manager obj) because of IMG_LoadTexture requiring renderer's pointer
+	AssetManager asset(renderer); 
 	Typer typer(renderer);
 
-	std::cout << "\n\n##########################\n##### GAME LOGS\n\n";
-
 	gameState currentState{ gameState::mainMenu };
-	Menu mainMenu(render, asset, currentState, deltaTime, typer);
+	Menu mainMenu(render, asset, window, currentState, deltaTime, typer);
 	
+	//Check for User Settings
+	window.checkUserSettings();
 
 	//######## Game Loop
 

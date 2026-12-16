@@ -9,10 +9,8 @@ enum class assetID
 
 	mainmenu_PlayButton,
 	mainmenu_PlayButtonS, //S = Selected version
-
 	mainmenu_OptionButton,
 	mainmenu_OptionButtonS,
-
 	mainmenu_QuitButton,
 	mainmenu_QuitButtonS,
 
@@ -21,7 +19,12 @@ enum class assetID
 
 	//############### Animations (Sprite Sheets)
 	mainmenu_Cursor,
+	mainmenu_optionsCursor,
 
+
+	//User Interface
+	checkedBox,
+	uncheckedBox,
 
 
 };

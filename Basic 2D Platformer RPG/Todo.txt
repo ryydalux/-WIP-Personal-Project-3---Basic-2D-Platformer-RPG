@@ -1,17 +1,19 @@
 ############################ Basic 2D Platformer RPG #############################
 
-### WHERE LEFT OFF:  create userInterface UI class (for dropDownBar and maybe checkbox?) -> kb input -> implement UserSetting.txt file -> learn mouse input  
-                    -> after all that is done: play button
+### WHERE LEFT OFF:  resolutionBar -> learn mouse input  -> play button/save slots
                    
                                            
 
 ### TODO: 
+ -Volume Bar in main menu options
  -Save game when player presses Quit button from main Menu
  -Implement Usersettings file, which saves user resolution, framerate, etc.. (to initialize before gameloop if not found, and load if found)
  -Add fade-in when mainMenu launches
  -Typer newline and changescale
 
-### TO FIX: 
+### TO FIX: CheckMark button makes program not render and close itself. im suspecting it has to do with the default constructor for UI trying to initialize garbage for asset and render 
+(and somehow the 2nd constructor isnt correcting it upon creating UI obj in source.cpp ...)
+
 -TYPER: find way to scale texture. or else would have to scale assets in aseprite and create different sizes in the DB (OOOOOF)
 -(not urgent)typer class should  have a destRect coord saved in its members. this way we can create a method called typer.newline which would make the destRect go down 6px (times current scale)
  can even make the typer.type method take a symbol as a newline operator (maybe ~)
@@ -54,6 +56,7 @@ Display weapon/armor piece when equipped on player.
 Player can speak to npc merchant, which will be accessible by entering a shop and bring the player to another map (inside the shop).
 If player die, game over screen asks player if they want to respawn (If hardcore, save is deleted instead)
 Make a wall that blocks the player (at edge of map)
+-Make fireflies at night (if implement day/night cycle)
 
 
 Goal of the game: Player needs to kill boss (on western fields) and show the "Medal of Accomplishment" to the merchant.
@@ -98,4 +101,7 @@ Goal of the game: Player needs to kill boss (on western fields) and show the "Me
  xcopy -> copy a file and send it to another folder.
  *.dll means it will take all .dll files in the directory (works with any other file types: *.png, *.jpeg, etc..)
  These are windows-specific commands though, because Batch is a scripting language made for WindowsOS. Should learn CMake on my next project.
+ -Database architecture is set up so my assets stay in memory through the entire program's life cycle. Next project try to create system to load/unload assets (or something idk)
+ -WindowManager could've been called UserSettings
+ -Not having the correct sRectH when constructing an Animation obj completely ruins the spritesheet reading. It scrolls through the spritesheet downwards instead of drawing sprites 1 by 1.
 

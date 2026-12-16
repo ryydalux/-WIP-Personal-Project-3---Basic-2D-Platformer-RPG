@@ -52,6 +52,9 @@ public:
 	void type(std::string input); //types a string, can change color by using # (ex: #y -> yellow) and change scale with @ (ex: @3 -> 3x scale)
 	void setDestRect(float x, float y);
 	void setColor(typerColor color); //changes currentColor
+	int getPixelWidth(std::string s); //returns how many pixels wide the string is
+
+
 	//void item(itemID ID); checks item rarity and types item name with correct color
 	//setDestRect(); set destRect coordinates and size
 

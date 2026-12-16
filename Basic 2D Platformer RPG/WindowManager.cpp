@@ -2,16 +2,89 @@
 
 WindowManager::WindowManager(SDL_Window* window) : window(window)
 {
-	bool WinResFetched = SDL_GetWindowSize(this->window, &windowW, &windowH);
-
-	std::cout << "\n[WindowManager] Window's address: " << this->window;
-
-	if (WinResFetched == true)
-		std::cout << "\n[WindowManager] Window resolution's: " << windowW << "x" << windowH;
-	else
-		std::cout << "\n[WindowManager] Failed to obtain window's resolution upon creation. \nReason: " << SDL_GetError();
-
+	SDL_GetWindowSize(this->window, &windowW, &windowH);
+	readUserSettings();
+	updateSettings();
 }
 
 int WindowManager::getWidth() { return windowW; }
 int WindowManager::getHeight() { return windowH; }
+
+std::string WindowManager::getResolution()
+{
+	std::string res = std::to_string(windowW) + "x" + std::to_string(windowH);
+	return res;
+}
+
+bool WindowManager::checkFullscreen() { return isFullscreen; }
+void WindowManager::setFullscreen(bool b) { isFullscreen = b; }
+
+void WindowManager::checkUserSettings()
+{
+	std::ifstream fin;
+
+	fin.open("UserSettings.txt");
+
+	if (!fin)
+	{
+		fin.close();
+		writeUserSettings();
+	}
+	else
+	{
+		fin.close();
+		readUserSettings();
+	}
+}
+
+void WindowManager::writeUserSettings()
+{
+	std::ofstream fou;
+
+	fou.open("UserSettings.txt");
+
+	fou << "Fullscreen = " << std::boolalpha << isFullscreen << "\nWidth = "  << windowW << "\nHeight = " << windowH;
+
+	fou.close();
+}
+
+void WindowManager::readUserSettings()
+{
+	std::string currentRead;
+	std::ifstream fin;
+
+	fin.open("UserSettings.txt");
+
+	while (fin >> currentRead) 
+	{
+		if (currentRead == "Fullscreen")
+		{
+			fin >> currentRead; fin >> currentRead;
+
+			if (currentRead == "true")
+				isFullscreen = true;
+			else if (currentRead == "false")
+				isFullscreen = false;
+		}
+		else if (currentRead == "Width")
+		{
+			fin >> currentRead; fin >> currentRead;
+			windowW = stoi(currentRead);
+		}
+		else if (currentRead == "Height")
+		{
+			fin >> currentRead; fin >> currentRead;
+			windowH = stoi(currentRead);
+		}
+	}
+
+	fin.close();
+}
+
+void WindowManager::updateSettings()
+{
+	SDL_SetWindowSize(window, windowW, windowH);
+	SDL_SetWindowFullscreen(window, isFullscreen);
+
+	writeUserSettings(); //save settings after updating window
+}

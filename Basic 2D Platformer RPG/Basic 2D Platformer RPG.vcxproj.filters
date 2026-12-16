@@ -39,6 +39,9 @@
     <ClCompile Include="Typer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="UserInterface.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Text Include="Todo.txt">
@@ -72,6 +75,9 @@
     </ClInclude>
     <ClInclude Include="TyperID.h">
       <Filter>Header Files\IDs</Filter>
+    </ClInclude>
+    <ClInclude Include="UserInterface.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

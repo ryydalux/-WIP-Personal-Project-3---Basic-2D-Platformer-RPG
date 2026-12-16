@@ -169,6 +169,7 @@
     <ClCompile Include="source.cpp" />
     <ClCompile Include="mainMenu.cpp" />
     <ClCompile Include="Typer.cpp" />
+    <ClCompile Include="UserInterface.cpp" />
     <ClCompile Include="WindowManager.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -183,6 +184,7 @@
     <ClInclude Include="source.h" />
     <ClInclude Include="Typer.h" />
     <ClInclude Include="TyperID.h" />
+    <ClInclude Include="UserInterface.h" />
     <ClInclude Include="WindowManager.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

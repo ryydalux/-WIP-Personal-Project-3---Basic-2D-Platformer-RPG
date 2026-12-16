@@ -17,6 +17,7 @@ class AssetManager
 {
 public:
 	
+	AssetManager();
 	AssetManager(SDL_Renderer*& renderer);
 
 	baseTexture getBaseTexture(assetID ID);
