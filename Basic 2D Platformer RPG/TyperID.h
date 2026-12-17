@@ -58,6 +58,17 @@ enum class TyperID
 	y,
 	z,
 
+	//Numbers
+	zero,
+	one,
+	two,
+	three,
+	four,
+	five,
+	six,
+	seven,
+	eight,
+	nine,
 
 	//Symbols
 	whiteSpace,

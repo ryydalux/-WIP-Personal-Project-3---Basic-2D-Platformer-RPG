@@ -61,6 +61,18 @@ Typer::Typer(SDL_Renderer* renderer) : renderer(renderer)
 		{TyperID::y,{ IMG_LoadTexture(renderer, "Assets\\Typer\\lowercase_y.png"), 5}},
 		{TyperID::z,{ IMG_LoadTexture(renderer, "Assets\\Typer\\lowercase_z.png"), 5}},
 
+		//Numbers
+		{TyperID::zero,{ IMG_LoadTexture(renderer, "Assets\\Typer\\number_zero.png"), 5}},
+		{TyperID::one,{ IMG_LoadTexture(renderer, "Assets\\Typer\\number_one.png"), 4}},
+		{TyperID::two,{ IMG_LoadTexture(renderer, "Assets\\Typer\\number_two.png"), 5}},
+		{TyperID::three,{ IMG_LoadTexture(renderer, "Assets\\Typer\\number_three.png"), 5}},
+		{TyperID::four,{ IMG_LoadTexture(renderer, "Assets\\Typer\\number_four.png"), 5}},
+		{TyperID::five,{ IMG_LoadTexture(renderer, "Assets\\Typer\\number_five.png"), 5}},
+		{TyperID::six,{ IMG_LoadTexture(renderer, "Assets\\Typer\\number_six.png"), 5}},
+		{TyperID::seven,{ IMG_LoadTexture(renderer, "Assets\\Typer\\number_seven.png"), 5}},
+		{TyperID::eight,{ IMG_LoadTexture(renderer, "Assets\\Typer\\number_eight.png"), 5}},
+		{TyperID::nine,{ IMG_LoadTexture(renderer, "Assets\\Typer\\number_nine.png"), 5}},
+
 
 		//Symbols
 		{TyperID::whiteSpace, {IMG_LoadTexture(renderer, "Assets\\Typer\\symbol_whiteSpace.png"), 2}},
@@ -71,7 +83,6 @@ Typer::Typer(SDL_Renderer* renderer) : renderer(renderer)
 		{TyperID::column,{IMG_LoadTexture(renderer, "Assets\\Typer\\symbol_column.png"), 2 }},
 	};
 }
-
 
 void Typer::type(std::string input)
 {
@@ -109,6 +120,7 @@ void Typer::type(std::string input)
 
 	//draw characters on texture + increment it's width
 	SDL_SetRenderTarget(renderer, outputTexture);
+	SDL_RenderClear(renderer); //clear renderer before printing new string in case gpu decides to use a previous memory address that has unwiped texture data
 
 	for (int i{ 0 }; i < charArray.size(); i++)
 	{
@@ -131,12 +143,15 @@ void Typer::type(std::string input)
 
 		xCoord += getCharLength(ID);
 		dRect.x = xCoord;
+
+	
 	}
 
 	//Draw output on screen
 	destRect.w = outputTexture->w;
 	destRect.h = outputTexture->h;
 
+	
 	SDL_SetRenderTarget(renderer, NULL);
 	SDL_SetTextureScaleMode(outputTexture, SDL_SCALEMODE_NEAREST);
 	SDL_RenderTexture(renderer, outputTexture, NULL, &destRect);
@@ -247,6 +262,8 @@ int Typer::getPixelWidth(std::string s)
 
 	return pixelWidth;
 }
+
+SDL_FRect Typer::getDestRect() { return destRect; }
 
 
 
@@ -469,6 +486,38 @@ void Typer::readChar(TyperID& ID, std::vector<char>& charArray, int& i, char cur
 	
 	
 	//Numbers
+	case '0':
+		ID = TyperID::zero;
+		break;
+	case '1':
+		ID = TyperID::one;
+		break;
+	case '2':
+		ID = TyperID::two;
+		break;
+	case '3':
+		ID = TyperID::three;
+		break;
+	case '4':
+		ID = TyperID::four;
+		break;
+	case '5':
+		ID = TyperID::five;
+		break;
+	case '6':
+		ID = TyperID::six;
+		break;
+	case '7':
+		ID = TyperID::seven;
+		break;
+	case '8':
+		ID = TyperID::eight;
+		break;
+	case '9':
+		ID = TyperID::nine;
+		break;
+
+	
 	//Symbols
 	case ' ':
 		ID = TyperID::whiteSpace;
@@ -483,7 +532,7 @@ void Typer::readChar(TyperID& ID, std::vector<char>& charArray, int& i, char cur
 		ID = TyperID::period;
 		break;
 	case ',':
-		ID = TyperID::period;
+		ID = TyperID::comma;
 		break;
 	case ':':
 		ID = TyperID::column;

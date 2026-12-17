@@ -1,13 +1,12 @@
 ############################ Basic 2D Platformer RPG #############################
 
-### WHERE LEFT OFF:  resolutionBar -> learn mouse input  -> play button/save slots
+### WHERE LEFT OFF:  learn mouse input  -> play button/save slots
                    
                                            
 
 ### TODO: 
  -Volume Bar in main menu options
  -Save game when player presses Quit button from main Menu
- -Implement Usersettings file, which saves user resolution, framerate, etc.. (to initialize before gameloop if not found, and load if found)
  -Add fade-in when mainMenu launches
  -Typer newline and changescale
 
@@ -104,4 +103,24 @@ Goal of the game: Player needs to kill boss (on western fields) and show the "Me
  -Database architecture is set up so my assets stay in memory through the entire program's life cycle. Next project try to create system to load/unload assets (or something idk)
  -WindowManager could've been called UserSettings
  -Not having the correct sRectH when constructing an Animation obj completely ruins the spritesheet reading. It scrolls through the spritesheet downwards instead of drawing sprites 1 by 1.
+
+ -(IMPORTANT ONE) While creating the dropdownmenu bar, I encounted a problem. Whenever I wanted to print my currentResolution (which was 2560x1440), the typer would print garbage (looked like a bunch of
+ pixels mashed together). It was very weird since my typer has worked perfectly so far (for 3 different previous use cases).
+ After 2 hours of trying to understand what happened + testing a bunch of stuff, the issue was extremely worth remembering/noting: When the typer created outPutTexture,
+ the texture actually had remnants of a previous texture, and this is why I ended up with visual garbage on my screen, instead of the string I inputed. 
+ Here's the technical explanation: When creating a texture (using SDL_CreateTexture() for example), the gpu allocates it to a memory address. When destroying said texture (using SDL_DestroyTexture for example),
+ the gpu will free that texture from memory. However, if later the program wants to create another texture, the GPU might allocate that new texture into the same memory address the old one was allocated in. 
+ There should'nt be any issue since we destroyed the previous one so it no longer lives at that address. However the issue is that, when a texture is destroyed, yes the memory is freed up, but the pixels
+ from that old texture might still be there (the GPU dosent guarantee it will erase it everytime). So what happens is that the new texture is now initialized at that memory address, and the pixel map/data is placed
+ on top of the remaining old pixels, which is why in the case of the characters for the Typer, since there are a lot of transparent pixels in the character sprites, the old pixels from deleted textures would show.
+ The solution to this is to set the new texture as the renderer's target (SDL_SetRenderTarget()) and clear it (calling SDL_RenderClear() for example). This will use the renderer's current color (which by default is transparent) and 
+ apply (aka replace every pixel) that color to that texture.
+ Note: The reason it worked for my previous use cases (when printing "Fullscreen" and then "2560x1440" as my current resolution in the bar), is that "2560x1440" has a different px width than "Fullscreen" (45px vs 43px)
+ "2560x1440" is 45px wide, and "Resolution" which is printed by dropDownBar.drawBarName(), is also 45px wide. 
+ Because of that, the GPU driver would most likely store the new texture ("Resolution") at the same memory address for efficency.
+ In other words, the issue occured when the previous texture had the same px width, the gpu driver could use the previous address for it (for efficieny), which contained garbage pixels from the old, destroyed texture.
+ Keep in mind that pixel width is used as a parameter when creating outputTexture in typer.cpp The other parameters never change, so outputWidth is the only thing that makes one request differ from another. 
+ When it matches a recently destroyed texture, the old block is a perfect fit and a likely one to be reused.
+
+ -
 

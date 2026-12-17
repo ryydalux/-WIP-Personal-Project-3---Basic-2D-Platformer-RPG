@@ -4,7 +4,9 @@ WindowManager::WindowManager(SDL_Window* window) : window(window)
 {
 	SDL_GetWindowSize(this->window, &windowW, &windowH);
 	readUserSettings();
-	updateSettings();
+	update();
+
+	availableResolutions = {"2560x1440", "1920x1080", "1280x720", "640x360"};
 }
 
 int WindowManager::getWidth() { return windowW; }
@@ -81,10 +83,37 @@ void WindowManager::readUserSettings()
 	fin.close();
 }
 
-void WindowManager::updateSettings()
+void WindowManager::update()
 {
 	SDL_SetWindowSize(window, windowW, windowH);
 	SDL_SetWindowFullscreen(window, isFullscreen);
 
 	writeUserSettings(); //save settings after updating window
+}
+
+void WindowManager::setResolution(std::string resolution)
+{
+	std::string width{""};
+	std::string height{""};
+	char currentChar;
+	bool xFound{ false }; //serves as a switch to read height
+
+	for (int i{ 0 }; i < resolution.size(); i++)
+	{
+		currentChar = resolution[i];
+
+		if (currentChar == 'x')
+		{
+			xFound = true;
+			continue;
+		}
+
+		if (xFound == false)
+			width += currentChar;
+		else
+			height += currentChar;
+	}
+
+	windowW = stoi(width);
+	windowH = stoi(height);
 }

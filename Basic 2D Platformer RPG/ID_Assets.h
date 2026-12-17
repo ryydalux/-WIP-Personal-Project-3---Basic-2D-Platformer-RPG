@@ -25,6 +25,9 @@ enum class assetID
 	//User Interface
 	checkedBox,
 	uncheckedBox,
+	dropDownBar_Resolution,
+	dropDownSlot_Resolution,
+	dropDownHighlight_Resolution,
 
 
 };

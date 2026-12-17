@@ -72,12 +72,18 @@ void Menu::updateMenu()
 				case SDLK_ESCAPE:
 				case SDLK_BACKSPACE:
 
-					currentMenu = subMenu::None;
+					if (resolutionBar.getState() == true)
+						resolutionBar.setState(false);
+					else
+						currentMenu = subMenu::None;
 
 					break;
 
 				case SDLK_W:
-					optionsIndex--;
+					if (resolutionBar.getState() == false)
+						optionsIndex--;
+					else
+						resolutionBar.indexDecrement();
 					
 					if (optionsIndex < 0)
 						optionsIndex = 0;
@@ -85,7 +91,10 @@ void Menu::updateMenu()
 					break;
 
 				case SDLK_S:
-					optionsIndex++;
+					if (resolutionBar.getState() == false)
+						optionsIndex++;
+					else
+						resolutionBar.indexIncrement();
 
 					if (optionsIndex > 2)
 						optionsIndex = 2;
@@ -94,16 +103,26 @@ void Menu::updateMenu()
 
 				case SDLK_RETURN:
 
-					if (optionsIndex == 0)
+					if (resolutionBar.getState() == true)
+					{
+						window.setResolution(resolutionBar.getContent());
+						window.update();
+
+						resolutionBar.setState(false);
+
+						break;
+					}
+
+					if (optionsIndex == 0) //fullscreenBox
 					{
 						window.setFullscreen(fullscreenBox.changeState());
-						window.updateSettings();
+						window.update();
 					}
-					else if (optionsIndex == 1)
-						;
-					else if (optionsIndex == 2)
+					else if (optionsIndex == 1) //ResolutionBar
+						resolutionBar.setState(true);
+					else if (optionsIndex == 2) //back
 						currentMenu = subMenu::None;
-						
+					
 
 					break;
 				}
@@ -174,9 +193,9 @@ void Menu::renderMenu()
 		render.renderTexture(asset.getTexture(assetID::mainmenu_optionsPanel), panelRect);
 
 		if (optionsIndex == 0) //fullscreen
-			cursorRect = { 270, 97, 10, 8 };
+			cursorRect = { 268, 97, 10, 8 };
 		else if (optionsIndex == 1) //resolution
-			cursorRect = { 270, 120, 10, 8 };
+			cursorRect = { 268, 120, 10, 8 };
 		else if (optionsIndex == 2) //back
 			cursorRect = { 261, 220, 10, 8 };
 
@@ -185,10 +204,17 @@ void Menu::renderMenu()
 		fullscreenBox.draw();
 		fullscreenBox.drawName("Fullscreen");
 
+		resolutionBar.drawBar(); 
+		resolutionBar.drawBarName("Resolution");
+
+		if (resolutionBar.getState() == true)
+			resolutionBar.drawSlots();
+
 		typer.setDestRect(273, 221);
 		typer.type("Back");
 
-		render.renderAnimation(optionsCursor, cursorRect);
+		if (resolutionBar.getState() == false) //if resolutionBar is open, hide optionsCursor and stop updating it
+			render.renderAnimation(optionsCursor, cursorRect);
 
 		break;
 	} 

@@ -22,6 +22,9 @@ AssetManager::AssetManager(SDL_Renderer*& renderer) : renderer(renderer) //Const
 		//USER INTERFACE
 		{assetID::checkedBox,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_checkedBox.png"), 16, 16}},
 		{assetID::uncheckedBox,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_uncheckedBox.png"), 16, 16}},
+		{assetID::dropDownBar_Resolution,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_dropDownBar_Resolution.png"), 60, 10}},
+		{assetID::dropDownSlot_Resolution,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_dropDownSlot_Resolution.png"), 50, 10 } },
+		{ assetID::dropDownHighlight_Resolution,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_dropDownHighlight_Resolution.png"), 50, 10 } },
 
 	};
 
@@ -29,6 +32,7 @@ AssetManager::AssetManager(SDL_Renderer*& renderer) : renderer(renderer) //Const
 	{
 		{assetID::mainmenu_Cursor, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_Cursor.png"), 20, 126}},
 		{assetID::mainmenu_optionsCursor,{IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_optionsCursor.png"), 11, 63}},
+
 	};
 	
 

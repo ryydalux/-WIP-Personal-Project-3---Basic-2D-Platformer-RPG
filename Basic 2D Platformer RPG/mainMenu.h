@@ -45,6 +45,8 @@ private:
 	int optionsIndex{ 0 }; // 0 = Fullscreen, 1 = Resolution, 2 = Apply, 3 = Quit
 	Animation Cursor;
 	Animation optionsCursor;
+	bool hideOptionsCursor{ false }; //used when resolutionBar is open
 
-	CheckBox fullscreenBox{ 335, 94, window.checkFullscreen(), asset, render, typer }; //need to read userSettings.txt if fullscreen = true || false
+	CheckBox fullscreenBox{ 330, 94, window.checkFullscreen(), asset, render, typer }; //need to read userSettings.txt if fullscreen = true || false
+	DropDownMenu resolutionBar{ 330, 120, "Resolution", asset, render, window, typer };
 };

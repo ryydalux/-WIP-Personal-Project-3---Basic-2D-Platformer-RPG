@@ -4,6 +4,7 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <vector>
 
 class WindowManager
 {
@@ -14,11 +15,15 @@ public:
 	int getWidth();
 	int getHeight();
 	std::string getResolution();
-	void updateSettings(); //updates the window by applying userSettings
+	void update(); //updates the window by applying userSettings
+
 	bool checkFullscreen();
 	void setFullscreen(bool b);
+	void setResolution(std::string resolution); //takes in resolution string and applies values to windowW and windowH
 
 	void checkUserSettings(); //checks if userSettings.txt exists
+
+	std::vector<std::string> availableResolutions;
 
 private:
 

@@ -53,6 +53,7 @@ public:
 	void setDestRect(float x, float y);
 	void setColor(typerColor color); //changes currentColor
 	int getPixelWidth(std::string s); //returns how many pixels wide the string is
+	SDL_FRect getDestRect();
 
 
 	//void item(itemID ID); checks item rarity and types item name with correct color
