@@ -18,13 +18,18 @@ AssetManager::AssetManager(SDL_Renderer*& renderer) : renderer(renderer) //Const
 		{assetID::mainmenu_QuitButton, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_quitButton.png"), 73, 43}},
 		{assetID::mainmenu_QuitButtonS, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_quitButtonS.png"), 73, 43}},
 		{assetID::mainmenu_optionsPanel, {IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_optionsPanel.png"), 244, 236}},
+		{assetID::mainmenu_saveSlot,{ IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_saveSlot.png"), 306, 87}},
+		{assetID::mainmenu_createName,{ IMG_LoadTexture(renderer, "Assets\\MainMenu\\mainMenu_createName.png"), 210, 66}},
 
 		//USER INTERFACE
 		{assetID::checkedBox,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_checkedBox.png"), 16, 16}},
 		{assetID::uncheckedBox,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_uncheckedBox.png"), 16, 16}},
 		{assetID::dropDownBar_Resolution,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_dropDownBar_Resolution.png"), 60, 10}},
-		{assetID::dropDownSlot_Resolution,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_dropDownSlot_Resolution.png"), 50, 10 } },
-		{ assetID::dropDownHighlight_Resolution,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_dropDownHighlight_Resolution.png"), 50, 10 } },
+		{assetID::dropDownSlot_Resolution,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_dropDownSlot_Resolution.png"), 50, 10}},
+		{assetID::dropDownHighlight_Resolution,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_dropDownHighlight_Resolution.png"), 50, 10}},
+		{assetID::copperPiece,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_copperPiece.png"), 7, 8}},
+		{assetID::silverPiece,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_silverPiece.png"), 7, 8}},
+		{assetID::goldPiece,{ IMG_LoadTexture(renderer, "Assets\\UI\\ui_goldPiece.png"), 7, 8}},
 
 	};
 

@@ -3,12 +3,24 @@
 WindowManager::WindowManager(SDL_Window* window) : window(window)
 {
 	SDL_GetWindowSize(this->window, &windowW, &windowH);
-	readUserSettings();
-	update();
 
 	availableResolutions = {"2560x1440", "1920x1080", "1280x720", "640x360"};
+
+	std::ifstream fin; fin.open("UserSettings.txt");
+
+	if (!fin)
+	{
+		fin.close();
+		writeUserSettings();
+	}
+	else
+		fin.close();
+
+	readUserSettings();
+	update();
 }
 
+SDL_Window* WindowManager::getWindow() { return window; }
 int WindowManager::getWidth() { return windowW; }
 int WindowManager::getHeight() { return windowH; }
 
@@ -19,25 +31,7 @@ std::string WindowManager::getResolution()
 }
 
 bool WindowManager::checkFullscreen() { return isFullscreen; }
-void WindowManager::setFullscreen(bool b) { isFullscreen = b; }
-
-void WindowManager::checkUserSettings()
-{
-	std::ifstream fin;
-
-	fin.open("UserSettings.txt");
-
-	if (!fin)
-	{
-		fin.close();
-		writeUserSettings();
-	}
-	else
-	{
-		fin.close();
-		readUserSettings();
-	}
-}
+void WindowManager::setFullscreen(bool b) { isFullscreen = b; update(); }
 
 void WindowManager::writeUserSettings()
 {
@@ -85,8 +79,9 @@ void WindowManager::readUserSettings()
 
 void WindowManager::update()
 {
-	SDL_SetWindowSize(window, windowW, windowH);
 	SDL_SetWindowFullscreen(window, isFullscreen);
+	SDL_SetWindowSize(window, windowW, windowH);
+	
 
 	writeUserSettings(); //save settings after updating window
 }
@@ -116,4 +111,6 @@ void WindowManager::setResolution(std::string resolution)
 
 	windowW = stoi(width);
 	windowH = stoi(height);
+
+	update();
 }

@@ -99,7 +99,7 @@ void Typer::type(std::string input)
 
 	for (char check : input)
 		charArray.push_back(check);
-
+		
 	//Calculate length for outputTexture 
 	int outputWidth{0};
 
@@ -200,7 +200,20 @@ void Typer::setColor(typerColor color)
 	case typerColor::red:
 		currentColor = typerColor::red;
 		break;
+	case typerColor::copper:
+		currentColor = typerColor::copper;
+		break;
+	case typerColor::silver:
+		currentColor = typerColor::silver;
+		break;
+	case typerColor::gold:
+		currentColor = typerColor::gold;
+		break;
+
 	}
+
+	
+
 }
 
 void Typer::applyColor(SDL_Texture* texture)
@@ -228,16 +241,19 @@ void Typer::applyColor(SDL_Texture* texture)
 	case typerColor::yellow:
 		SDL_SetTextureColorMod(texture, 255, 255, 0);
 		break;
-	case typerColor::gold:
-		SDL_SetTextureColorMod(texture, 255, 215, 0);
-		break;
 	case typerColor::red:
 		SDL_SetTextureColorMod(texture, 255, 0, 0);
 		break;
+	case typerColor::copper:
+		SDL_SetTextureColorMod(texture, 184, 115, 51);
+		break;
+	case typerColor::silver:
+		SDL_SetTextureColorMod(texture, 192, 192, 192);
+		break;
+	case typerColor::gold:
+		SDL_SetTextureColorMod(texture, 255, 215, 0);
+		break;
 	}
-
-
-
 }
 
 int Typer::getPixelWidth(std::string s)
@@ -312,10 +328,14 @@ void Typer::readChar(TyperID& ID, std::vector<char>& charArray, int& i, char cur
 			toApply = typerColor::purple;
 		else if (colorRead == "yellow" || colorRead == "YELLOW")
 			toApply = typerColor::yellow;
-		else if (colorRead == "gold" || colorRead == "GOLD")
-			toApply = typerColor::gold;
 		else if (colorRead == "red" || colorRead == "RED")
 			toApply = typerColor::red;
+		else if (colorRead == "copper" || colorRead == "COPPER")
+			toApply = typerColor::copper;
+		else if (colorRead == "silver" || colorRead == "SILVER")
+			toApply = typerColor::silver;
+		else if (colorRead == "gold" || colorRead == "GOLD")
+			toApply = typerColor::gold;
 		else
 			std::cout << "\n[Typer.readChar] Invalid color";
 

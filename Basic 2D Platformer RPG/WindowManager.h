@@ -12,6 +12,7 @@ public:
 
 	WindowManager(SDL_Window* window); //creates window obj, also checks current window's resolution (H/L) and stores it
 
+	SDL_Window* getWindow();
 	int getWidth();
 	int getHeight();
 	std::string getResolution();
@@ -21,9 +22,8 @@ public:
 	void setFullscreen(bool b);
 	void setResolution(std::string resolution); //takes in resolution string and applies values to windowW and windowH
 
-	void checkUserSettings(); //checks if userSettings.txt exists
-
 	std::vector<std::string> availableResolutions;
+	
 
 private:
 

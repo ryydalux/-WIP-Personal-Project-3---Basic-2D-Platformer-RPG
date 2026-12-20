@@ -3,7 +3,7 @@
 enum class gameState
 {
 	mainMenu,
-
+	inGame,
 
 	quit,
 };

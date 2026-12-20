@@ -15,6 +15,8 @@ enum class assetID
 	mainmenu_QuitButtonS,
 
 	mainmenu_optionsPanel,
+	mainmenu_saveSlot,
+	mainmenu_createName,
 
 
 	//############### Animations (Sprite Sheets)
@@ -28,6 +30,10 @@ enum class assetID
 	dropDownBar_Resolution,
 	dropDownSlot_Resolution,
 	dropDownHighlight_Resolution,
+
+	copperPiece,
+	silverPiece,
+	goldPiece,
 
 
 };

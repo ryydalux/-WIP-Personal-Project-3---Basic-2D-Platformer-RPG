@@ -8,16 +8,9 @@
 
 enum class typerColor
 {
-	white, //default
-	black,
-
-	gray,
-	green,
-	blue,
-	purple,
-	yellow,
-	gold,
-	red,
+	white, black,
+	gray, green, blue, purple, yellow, red,
+	copper, silver, gold,
 };
 
 struct typerChar

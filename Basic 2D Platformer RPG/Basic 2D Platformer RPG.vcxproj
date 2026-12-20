@@ -165,7 +165,9 @@
   <ItemGroup>
     <ClCompile Include="Animation.cpp" />
     <ClCompile Include="AssetManager.cpp" />
+    <ClCompile Include="Player.cpp" />
     <ClCompile Include="RenderManager.cpp" />
+    <ClCompile Include="SaveManager.cpp" />
     <ClCompile Include="source.cpp" />
     <ClCompile Include="mainMenu.cpp" />
     <ClCompile Include="Typer.cpp" />
@@ -180,7 +182,9 @@
     <ClInclude Include="AssetManager.h" />
     <ClInclude Include="ID_Assets.h" />
     <ClInclude Include="mainMenu.h" />
+    <ClInclude Include="Player.h" />
     <ClInclude Include="RenderManager.h" />
+    <ClInclude Include="SaveManager.h" />
     <ClInclude Include="source.h" />
     <ClInclude Include="Typer.h" />
     <ClInclude Include="TyperID.h" />

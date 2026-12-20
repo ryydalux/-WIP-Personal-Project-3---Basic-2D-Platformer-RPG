@@ -8,7 +8,8 @@
 #include "WindowManager.h"
 #include "Typer.h"
 #include "UserInterface.h"
-
+#include "SaveManager.h"
+#include "Player.h"
 
 
 
@@ -16,25 +17,25 @@ int main()
 {
 	SDL_Window* Window = SDL_CreateWindow("Basic 2D Platformer RPG", 1920, 1080, NULL);
 	SDL_Renderer* renderer = SDL_CreateRenderer(Window, NULL);
+	Player player;
 
 	//Delta Time
 	Uint64 lastTick{ 0 };
 	Uint64 currentTick{ 0 };
 	float deltaTime{ 0 };
 
+	//Create Manager Systems.
 	WindowManager window(Window);
 	RenderManager render(renderer, window);
 	AssetManager asset(renderer); 
 	Typer typer(renderer);
-
-	gameState currentState{ gameState::mainMenu };
-	Menu mainMenu(render, asset, window, currentState, deltaTime, typer);
+	SaveManager save(typer, player);
 	
-	//Check for User Settings
-	window.checkUserSettings();
+	//Create Game data/states
+	gameState currentState{ gameState::mainMenu };
+	Menu mainMenu(render, asset, window, currentState, deltaTime, typer, save);
 
-	//######## Game Loop
-
+	//Game Loop
 	while (currentState != gameState::quit) 
 	{
 		//clear previous frame

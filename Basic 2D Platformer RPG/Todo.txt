@@ -1,10 +1,12 @@
 ############################ Basic 2D Platformer RPG #############################
 
-### WHERE LEFT OFF:  learn mouse input  -> play button/save slots
-                   
-                                           
+### WHERE LEFT OFF: learn mouse input (optional) -> draw tiles && testroom map -> MapData and CurrentMap classes
+                  note: player create name -> back to main menu (gameState gameplay) -> gameplay will load map
 
 ### TODO: 
+ -create saveGame() method to save the game
+ -in main menu, print player sprite if saveSlotInfo returns true
+ -in mainMenu, if player presses DELETE -> delete save
  -Volume Bar in main menu options
  -Save game when player presses Quit button from main Menu
  -Add fade-in when mainMenu launches
@@ -12,14 +14,15 @@
 
 ### TO FIX: CheckMark button makes program not render and close itself. im suspecting it has to do with the default constructor for UI trying to initialize garbage for asset and render 
 (and somehow the 2nd constructor isnt correcting it upon creating UI obj in source.cpp ...)
-
--TYPER: find way to scale texture. or else would have to scale assets in aseprite and create different sizes in the DB (OOOOOF)
--(not urgent)typer class should  have a destRect coord saved in its members. this way we can create a method called typer.newline which would make the destRect go down 6px (times current scale)
- can even make the typer.type method take a symbol as a newline operator (maybe ~)
     
-      
-          
 
+### NEXT PUSH NOTES: SaveManager + Player class implemented
+-Fixed bug where the game's resolution would save but not apply immediately when changing resolution from fullscreen, and then turning off fullscreen.  
+-SaveManager class implemented, handles all saving/loading logic. 
+-Implemented Player class
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ### Core systems
 
@@ -48,7 +51,7 @@ player money is shown in inventory panel, coin spins (animated) next to amount
 -Mobs
 Monsters can attack player.
 Monsters drop can drop items (can drop multiple items ex: coin + loot piece)
-Monsters use the same foothold system as the player.
+Monsters use the same foothold system as the player
 
 -Other:
 Display weapon/armor piece when equipped on player.
@@ -62,15 +65,11 @@ Goal of the game: Player needs to kill boss (on western fields) and show the "Me
 
 
 ### Notes
+-each map will have different spawners (located at x,y coordinates). Each spawner will have a limit of mobs it can have alive. When a mob dies in a map, the map calls spawnMob() method and it will check
+for the spawner with the least mobs currently alive. This way there's no chance mobs can respawn in the same spot in a map too often (leading to all mobs in one map being grouped up on the same platform)
 
--assetmanager passes texture to rendermanager, then the latter the rendering management. basically both systems have different sets of tools
--Need a typer, basically has a sprite for all letters (A-Z/a-z) and numbers (0-9). Pass string as function argument, and let typer handle it. 
- Could also implement color support (automatically flags a color on specific words like rarity, etc..)
--handle event queue in each respective .cpp for example, handle event queue for main menu inside mainMenu.cpp 
- Worth noting that EventManager can still have some commands/functions that are planned to be used in multiple places across the codebase, such as basic input reading (key hit, mouse click, etc..)
-  this way no need to clog the codebase with the same code everywhere just for handling inputs in each system.
 
- -getEvent() needs to pollEvent(Event) and return the event
+
 
 
  enemy ideas:
@@ -122,5 +121,14 @@ Goal of the game: Player needs to kill boss (on western fields) and show the "Me
  Keep in mind that pixel width is used as a parameter when creating outputTexture in typer.cpp The other parameters never change, so outputWidth is the only thing that makes one request differ from another. 
  When it matches a recently destroyed texture, the old block is a perfect fit and a likely one to be reused.
 
- -
+ -Switch statements can't initialize variables in a case statement. The reason is that a case statement does not create it's own scope, by default they all share the same scope (meaning the switch's scope) 
+ What happens is the compiler sees that the switch skipped the initialization of x variable (for example SDL_FRect rectangle), and prevents compilation. This is because the compiler does not allow to execute
+ a case statement that shares the same scope as another case statement in which a variable initializaiton was skipped.
+ To fix this, we can create a scope for the case stataement with curly braces, this makes any variable intialization local only to that scope. So even if we skip that case, the compiler won't freakout
+ because the variable initialization we skipped belongs exclusively to that local scope only.
+
+ -SDL_StartInputText() super useful. Basically can be used to store text into a string variable. This is the equivalent of cin >> string but for the actual window and no the console.
+ Was able to complete name creating system in the main menu (upon creating a new save). 
+ How to access: event.type == SDL_EVENT_TEXT_INPUT and event.text.text
+ Dont forget to use SDL_StopInputText()
 
